@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7-Day Journey of IoT & PCB Design</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        
+        :root {
+            --primary: #667eea; --secondary: #764ba2; --accent: #4facfe;
+            --bg-dark: #0a0a0a; --bg-card: rgba(255, 255, 255, 0.05);
+            --text-light: #ffffff; --text-muted: rgba(255, 255, 255, 0.7);
+            --neon-blue: #00f5ff; --neon-purple: #8a2be2;
+        }
+
+        .cursor-glow {
+            position: fixed; top: 0; left: 0;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(79, 172, 254, 0.5), transparent 70%);
+            pointer-events: none; z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif; background: var(--bg-dark);
+            color: var(--text-light); overflow-x: hidden; line-height: 1.6;
+        }
+        
+        .bg-animation {
+            position: fixed; top: 0; left: 0; width: 100%;
+            height: 100%; z-index: -1;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+        }
+        
+        .bg-animation::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, var(--neon-blue), transparent),
+                radial-gradient(2px 2px at 40px 70px, var(--neon-purple), transparent),
+                radial-gradient(1px 1px at 90px 40px, var(--accent), transparent);
+            background-repeat: repeat; background-size: 200px 100px;
+            animation: sparkle 20s linear infinite; opacity: 0.3;
+        }
+        
+        @keyframes sparkle { 0% { transform: translateY(0px); } 100% { transform: translateY(-200px); } }
+        
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000; padding: 1rem 0;
+            backdrop-filter: blur(20px); background: rgba(10, 10, 10, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem; font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        
+        .hero {
+            min-height: 70vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; position: relative; padding-top: 100px;
+        }
+        
+        .hero-content { max-width: 800px; padding: 0 2rem; }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 800; margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            background-size: 200% 200%; -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-clip: text;
+            animation: gradient 3s ease infinite;
+        }
+        
+        @keyframes gradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        .hero-subtitle { font-size: 1.3rem; color: var(--text-muted); margin-bottom: 2rem; }
+        
+        .day-nav { text-align: center; margin-bottom: 3rem; }
+        
+        .btn {
+            display: inline-block; padding: 0.8rem 1.5rem; margin: 5px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white; text-decoration: none; border-radius: 50px;
+            font-weight: 600; transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(79, 172, 254, 0.4); }
+        
+        section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+        
+        .section-title {
+            font-size: clamp(2.5rem, 6vw, 4rem); text-align: center; margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            font-weight: 700;
+        }
+        
+        .journey-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .day-card {
+            padding: 2rem; background: var(--bg-card); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        
+        .day-card:hover { transform: translateY(-10px); border-color: var(--accent); }
+        
+        .day-card h3 {
+            margin-bottom: 1.5rem; color: var(--accent); font-size: 1.5rem;
+            border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem;
+        }
+        
+        .day-card ul { list-style: none; padding-left: 0; }
+        
+        .day-card li { color: var(--text-muted); margin-bottom: 0.75rem; position: relative; padding-left: 25px; }
+        
+        .day-card li::before {
+            content: '\f058'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+            position: absolute; left: 0; color: var(--accent);
+        }
+
+        .day-card ul ul { margin-top: 10px; margin-left: 20px; }
+        .day-card ul ul li::before { content: '\f105'; }
+        
+        .day-card video { width: 100%; border-radius: 10px; margin-top: 15px; }
+        .day-card p.video-caption { font-size: 0.9rem; text-align: center; color: var(--text-muted); margin-top: 5px; font-style: italic;}
+
+        footer { text-align: center; padding: 3rem 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+        
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; width: 0%; height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent)); z-index: 9999;
+        }
+        
+        .animate-on-scroll { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+        
+        .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <div class="cursor-glow"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="bg-animation"></div>
+    
+    <header>
+        <nav>
+            <div class="logo">IoT & PCB Design Journey</div>
+        </nav>
+    </header>
+    
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">7-Day Learning Journey</h1>
+            <p class="hero-subtitle">Hands-On Training with ESP8266 & PCB Design</p>
+            <div class="day-nav">
+                <a href="#day1" class="btn">Day 1</a>
+                <a href="#day2" class="btn">Day 2</a>
+                <a href="#day3" class="btn">Day 3</a>
+                <a href="#day4" class="btn">Day 4</a>
+                <a href="#day5" class="btn">Day 5</a>
+                <a href="#day6" class="btn">Day 6</a>
+                <a href="#day7" class="btn">Day 7</a>
+            </div>
+        </div>
+    </section>
+    
+    <section id="journey" >
+        <h2 class="section-title">Daily Log & Projects</h2>
+        <div class="journey-grid">
+            <div id="day1" class="day-card animate-on-scroll">
+                <h3>Day 1 – IoT Module Intro</h3>
+                <ul>
+                    <li>Introduction to ESP8266 microcontroller and its specifications.</li>
+                    <li>Step-by-step installation of Arduino IDE.</li>
+                    <li>Configuring Arduino IDE for ESP8266 development.</li>
+                    <li>Mini Program: Blinking the internal LED.</li>
+                    <li>Mini Program: Controlling an external LED via GPIO pins.</li>
+                </ul>
+            </div>
+            <div id="day2" class="day-card animate-on-scroll">
+                <h3>Day 2 – Wi-Fi & Web Server</h3>
+                <ul>
+                    <li>Learned how Wi-Fi enables IoT communication.</li>
+                    <li>Connected ESP8266 to a Wi-Fi network and verified the IP address.</li>
+                    <li>Created simple web servers on ESP8266 to control outputs from a browser.</li>
+                </ul>
+                <video controls loop muted playsinline>
+                    <source src="WhatsApp Video 2025-09-23 at 22.28.08_18c28740.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p class="video-caption">Project: Web-Controlled RGB LED</p>
+                <video controls loop muted playsinline>
+                    <source src="WhatsApp Video 2025-09-23 at 22.28.30_8edaa760.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p class="video-caption">Project: Web-Controlled Buzzer</p>
+            </div>
+            <div id="day3" class="day-card animate-on-scroll">
+                <h3>Day 3 – Sensor Integration</h3>
+                <ul>
+                    <li>Quick recap of Wi-Fi and web server setup.</li>
+                    <li>Ultrasonic Sensor with ESP8266:
+                        <ul>
+                            <li>Measured distance and printed results in Serial Monitor.</li>
+                            <li>Displayed live sensor data on a web page for real-time monitoring.</li>
+                        </ul>
+                    </li>
+                </ul>
+                 <video controls loop muted playsinline>
+                    <source src="WhatsApp Video 2025-09-23 at 22.29.17_78ffcc2d.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p class="video-caption">Project: Live Ultrasonic Sensor Dashboard</p>
+            </div>
+            <div id="day4" class="day-card animate-on-scroll">
+                <h3>Day 4 – Mobile App Control</h3>
+                <ul>
+                    <li>Chose a mini IoT project based on sensor data.</li>
+                    <li>Installed and explored MIT App Inventor.</li>
+                    <li>Designed a simple mobile app to display sensor data and control outputs.</li>
+                    <li>Successfully integrated the app with the ESP8266.</li>
+                </ul>
+                 <video controls loop muted playsinline>
+                    <source src="WhatsApp Video 2025-09-23 at 22.28.30_957ea7fa.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p class="video-caption">Project: RGB LED Random Color Cycle</p>
+            </div>
+            <div id="day5" class="day-card animate-on-scroll">
+                <h3>Day 5 – PCB Design Basics</h3>
+                <ul>
+                    <li>Designed a schematic for a basic AC to DC converter.</li>
+                    <li>Learned about PCB layers, traces, vias, and footprints.</li>
+                    <li>Discussed real-life applications and best design practices.</li>
+                </ul>
+            </div>
+            <div id="day6" class="day-card animate-on-scroll">
+                <h3>Day 6 – PCB Layout Design</h3>
+                <ul>
+                    <li>Converted the AC to DC converter schematic into a PCB layout.</li>
+                    <li>Practiced component placement, routing, and DRC (Design Rule Check).</li>
+                    <li>Hands-on session with layout tools under guidance.</li>
+                </ul>
+            </div>
+            <div id="day7" class="day-card animate-on-scroll">
+                <h3>Day 7 – Advanced PCB Project</h3>
+                <ul>
+                    <li>Designed a schematic for a DC motor speed controller.</li>
+                    <li>Converted the schematic to a layout and routed connections.</li>
+                    <li>Q&A session on layout design, simulation, and implementation.</li>
+                </ul>
+            </div>
+             <div class="day-card animate-on-scroll">
+                <h3>Mentors</h3>
+                <ul>
+                    <li>Rakesh Lande (RL)</li>
+                    <li>Rohan Khandar (RK)</li>
+                    <li>Tejas Tarankar (TT)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Shri Sant Gajanan Maharaj College of Engineering, Shegaon</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.offsetHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- Cursor Glow Effect ---
+        const cursorGlow = document.querySelector('.cursor-glow');
+        window.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+    </script>
+</body>
+</html>

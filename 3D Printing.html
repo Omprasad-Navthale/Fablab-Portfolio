@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7-Day Learning Journey of 3D Printing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #667eea; --secondary: #764ba2; --accent: #4facfe;
+            --bg-dark: #0a0a0a; --bg-card: rgba(255, 255, 255, 0.05);
+            --text-light: #ffffff; --text-muted: rgba(255, 255, 255, 0.7);
+            --neon-blue: #00f5ff; --neon-purple: #8a2be2;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif; background: var(--bg-dark);
+            color: var(--text-light); overflow-x: hidden; line-height: 1.6;
+        }
+        
+        .bg-animation {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+        }
+        
+        .bg-animation::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, var(--neon-blue), transparent),
+                radial-gradient(2px 2px at 40px 70px, var(--neon-purple), transparent),
+                radial-gradient(1px 1px at 90px 40px, var(--accent), transparent);
+            background-repeat: repeat; background-size: 200px 100px;
+            animation: sparkle 20s linear infinite; opacity: 0.3;
+        }
+        
+        @keyframes sparkle { 0% { transform: translateY(0px); } 100% { transform: translateY(-200px); } }
+        
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000; padding: 1rem 0;
+            backdrop-filter: blur(20px); background: rgba(10, 10, 10, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem; font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        
+        .hero {
+            min-height: 70vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; position: relative; padding-top: 100px;
+        }
+        
+        .hero-content { max-width: 800px; padding: 0 2rem; }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 800; margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            background-size: 200% 200%; -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-clip: text;
+            animation: gradient 3s ease infinite;
+        }
+        
+        @keyframes gradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        .hero-subtitle { font-size: 1.3rem; color: var(--text-muted); margin-bottom: 2rem; }
+        
+        .day-nav { text-align: center; margin-bottom: 3rem; flex-wrap: wrap; display: flex; justify-content: center;}
+        
+        .btn {
+            display: inline-block; padding: 0.8rem 1.5rem; margin: 5px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white; text-decoration: none; border-radius: 50px;
+            font-weight: 600; transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(79, 172, 254, 0.4); }
+        
+        section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+        
+        .section-title {
+            font-size: clamp(2.5rem, 6vw, 4rem); text-align: center; margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            font-weight: 700;
+        }
+        
+        .journey-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .day-card {
+            padding: 2rem; background: var(--bg-card); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        
+        .day-card:hover { transform: translateY(-10px); border-color: var(--accent); }
+        
+        .day-card h3 {
+            margin-bottom: 1.5rem; color: var(--accent); font-size: 1.5rem;
+            border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem;
+        }
+        
+        .day-card ul { list-style: none; padding-left: 0; }
+        
+        .day-card li { color: var(--text-muted); margin-bottom: 0.75rem; position: relative; padding-left: 25px; }
+        
+        .day-card li::before {
+            content: '\f058'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+            position: absolute; left: 0; color: var(--accent);
+        }
+        .day-card ul ul { margin-top: 10px; margin-left: 20px; }
+        .day-card ul ul li::before { content: '\f105'; }
+        
+        footer { text-align: center; padding: 3rem 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+        
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; width: 0%; height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent)); z-index: 9999;
+        }
+        
+        .animate-on-scroll { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+        
+        .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="bg-animation"></div>
+    
+    <header>
+        <nav>
+            <div class="logo">3D Printing Journey</div>
+        </nav>
+    </header>
+    
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">🖨 7-Day 3D Printing Journey</h1>
+            <p class="hero-subtitle">Hands-On Training in Additive Manufacturing</p>
+            <div class="day-nav">
+                <a href="#day1" class="btn">Day 1</a> <a href="#day2" class="btn">Day 2</a>
+                <a href="#day3" class="btn">Day 3</a> <a href="#day4" class="btn">Day 4</a>
+                <a href="#day5" class="btn">Day 5</a> <a href="#day6" class="btn">Day 6</a>
+                <a href="#day7" class="btn">Day 7</a> <a href="#outcomes" class="btn">Outcomes</a>
+            </div>
+        </div>
+    </section>
+    
+    <section id="journey">
+        <h2 class="section-title">Daily Curriculum</h2>
+        <div class="journey-grid">
+            <div id="day1" class="day-card animate-on-scroll">
+                <h3>Day 1 – Basics of 3D Printing</h3>
+                <ul>
+                    <li>Learn what <strong>3D printing</strong> is (additive manufacturing).</li>
+                    <li>Study types of 3D printing (focus on <strong>FDM</strong>).</li>
+                    <li>Understand printer parts: Frame, Bed, Extruder, Nozzle, etc.</li>
+                    <li>Watch a demo of a 3D printer in action.</li>
+                </ul>
+            </div>
+            <div id="day2" class="day-card animate-on-scroll">
+                <h3>Day 2 – Materials & Safety</h3>
+                <ul>
+                    <li>Learn about <strong>filaments</strong>: PLA, ABS, PETG, TPU.</li>
+                    <li>Understand <strong>bed adhesion methods</strong>: tape, glue, heated bed.</li>
+                    <li>Study <strong>safety precautions</strong>: hot nozzle, moving parts, ventilation.</li>
+                </ul>
+            </div>
+            <div id="day3" class="day-card animate-on-scroll">
+                <h3>Day 3 – CAD & STL Files</h3>
+                <ul>
+                    <li>Learn basics of <strong>3D design software</strong> (TinkerCAD/Fusion360).</li>
+                    <li>Understand the <strong>STL file format</strong>.</li>
+                    <li>Practice downloading models from <strong>Thingiverse/Printables</strong>.</li>
+                </ul>
+            </div>
+            <div id="day4" class="day-card animate-on-scroll">
+                <h3>Day 4 – Slicing Software</h3>
+                <ul>
+                    <li>Learn what a <strong>slicer</strong> is (STL → G-code).</li>
+                    <li>Install and explore <strong>Cura</strong> or PrusaSlicer.</li>
+                    <li>Study key settings: Layer height, Infill, Supports, Speed & Temp.</li>
+                </ul>
+            </div>
+            <div id="day5" class="day-card animate-on-scroll">
+                <h3>Day 5 – First Print & Calibration</h3>
+                <ul>
+                    <li>Learn about <strong>bed leveling</strong> and why it matters.</li>
+                    <li>Calibrate the printer's nozzle height and bed surface.</li>
+                    <li>Start your <strong>first test print</strong> (e.g., calibration cube).</li>
+                    <li>Observe common issues like warping and stringing.</li>
+                </ul>
+            </div>
+            <div id="day6" class="day-card animate-on-scroll">
+                <h3>Day 6 – Troubleshooting</h3>
+                <ul>
+                    <li>Learn to identify and fix common problems:
+                        <ul>
+                            <li>Bed adhesion issues</li>
+                            <li>Stringing</li>
+                            <li>Layer shifting</li>
+                        </ul>
+                    </li>
+                    <li>Experiment with changing settings like speed and infill.</li>
+                </ul>
+            </div>
+            <div id="day7" class="day-card animate-on-scroll">
+                <h3>Day 7 – Post-processing</h3>
+                <ul>
+                    <li>Learn techniques: sanding, painting, acetone smoothing.</li>
+                    <li>Explore advanced filaments like wood-fill and carbon-fiber.</li>
+                    <li>Print a <strong>useful object</strong> like a phone stand or keychain.</li>
+                </ul>
+            </div>
+            <div id="outcomes" class="day-card animate-on-scroll">
+                <h3>Learning Outcomes</h3>
+                <ul>
+                    <li>Use slicing software independently for any model.</li>
+                    <li>Operate advanced 3D printers with touch and remote interfaces.</li>
+                    <li>Plan a print from start to finish with minimal supervision.</li>
+                    <li>Understand the connection between digital design and physical prototyping.</li>
+                </ul>
+            </div>
+            <div id="mentor" class="day-card animate-on-scroll">
+                <h3>Mentor</h3>
+                <p style="color: var(--text-muted); font-size: 1.1rem;"><strong>Rahul Sanjay Choudhary</strong></p>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; 2025 Shri Sant Gajanan Maharaj College of Engineering, Shegaon</p>
+    </footer>
+    
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.offsetHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
